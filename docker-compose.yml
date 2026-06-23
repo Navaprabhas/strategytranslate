@@ -1,0 +1,33 @@
+# Local dev stack: FastAPI backend (which embeds the agent pipeline + in-process
+# MCP tool surface) and a separate stdio MCP server you can attach an MCP client
+# to. The API and MCP tools share the same core implementation.
+services:
+  api:
+    build: .
+    image: strategytranslate:latest
+    ports:
+      - "8000:8000"
+    environment:
+      API_HOST: 0.0.0.0
+      API_PORT: 8000
+      PORT: 8000
+      ALLOW_SYNTHETIC_DATA: "true"
+      API_RATE_LIMIT: 30/minute
+      # Set GOOGLE_API_KEY in a local .env to enable LLM-backed agents.
+      GOOGLE_API_KEY: ${GOOGLE_API_KEY:-}
+      ADK_MODEL: ${ADK_MODEL:-gemini-2.0-flash}
+    env_file:
+      - path: .env
+        required: false
+    restart: unless-stopped
+
+  mcp:
+    build: .
+    image: strategytranslate:latest
+    command: ["python", "-m", "strategytranslate.mcp_server.server"]
+    environment:
+      MCP_TRANSPORT: stdio
+      ALLOW_SYNTHETIC_DATA: "true"
+    stdin_open: true
+    tty: true
+    profiles: ["mcp"]

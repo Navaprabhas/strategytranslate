@@ -1,0 +1,5 @@
+# Optional extras: LLM-backed Google ADK agents + the standalone MCP server.
+# Install with:  pip install -r requirements.txt -r requirements-adk.txt
+# Only needed when GOOGLE_API_KEY is set or when running the MCP server.
+mcp>=1.2.0
+google-adk>=0.2.0

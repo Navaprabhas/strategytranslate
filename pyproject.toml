@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "strategytranslate"
+version = "0.1.0"
+description = "Natural-language-to-backtest multi-agent system (Google ADK + MCP)."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = [
+    "pandas>=2.0",
+    "numpy>=1.24",
+    "yfinance>=0.2.40",
+    "matplotlib>=3.7",
+    "fastapi>=0.118",
+    "uvicorn>=0.29",
+    "pydantic>=2.5",
+    "slowapi>=0.1.9",
+    "python-dotenv>=1.0",
+    "typer>=0.12",
+    "rich>=13.0",
+]
+
+[project.optional-dependencies]
+adk = ["google-adk>=0.2.0", "mcp>=1.2.0"]
+test = ["pytest>=8.0", "httpx>=0.27"]
+
+[project.scripts]
+strategytranslate = "strategytranslate.cli.cli:app"
+
+[tool.setuptools.packages.find]
+include = ["strategytranslate*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

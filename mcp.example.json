@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "strategytranslate": {
+      "command": "python",
+      "args": ["-m", "strategytranslate.mcp_server.server"],
+      "env": {
+        "MCP_TRANSPORT": "stdio",
+        "ALLOW_SYNTHETIC_DATA": "true"
+      },
+      "disabled": false
+    }
+  }
+}

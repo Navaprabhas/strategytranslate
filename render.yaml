@@ -1,0 +1,29 @@
+# Render Blueprint — deploys the FastAPI backend.
+# Use this if you split the app: static frontend on Vercel + this API on Render.
+# (For an all-in-one demo, deploy streamlit_app.py to Streamlit Cloud instead.)
+#
+# Deploy: push to GitHub, then in Render -> New -> Blueprint, pick this repo.
+services:
+  - type: web
+    name: strategytranslate-api
+    runtime: python
+    plan: free
+    # Lean install (no heavy google-adk); the lightweight google-genai in
+    # requirements.txt still enables the optional LLM path when a key is set.
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn strategytranslate.api.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.3"
+      - key: ALLOW_SYNTHETIC_DATA
+        value: "true"
+      - key: API_RATE_LIMIT
+        value: "30/minute"
+      # Set CORS to your Vercel frontend origin in the Render dashboard, e.g.
+      # https://your-app.vercel.app  (avoid "*" once the frontend URL is known).
+      - key: API_CORS_ORIGINS
+        value: "*"
+      # Optional: enable LLM agents by setting GOOGLE_API_KEY in the dashboard.
+      - key: GOOGLE_API_KEY
+        sync: false

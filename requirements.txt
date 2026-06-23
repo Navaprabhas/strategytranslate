@@ -1,0 +1,35 @@
+# ============================================================
+# Core runtime — everything needed to run the CLI, FastAPI API
+# and the Streamlit app. This is what Streamlit Community Cloud
+# and Cloud Run install. Optional extras live in:
+#   requirements-adk.txt  (LLM agents + standalone MCP server)
+#   requirements-dev.txt  (tests)
+# ============================================================
+
+# ---- Data / compute ----
+pandas>=2.0
+numpy>=1.24
+yfinance>=0.2.40
+matplotlib>=3.7
+
+# ---- API / server ----
+# fastapi>=0.118 supports the newer starlette pulled in by the mcp SDK; older
+# fastapi (<0.118) caps starlette<0.39 and conflicts with mcp.
+fastapi>=0.118
+uvicorn[standard]>=0.29
+pydantic>=2.5
+slowapi>=0.1.9
+python-dotenv>=1.0
+
+# ---- CLI ----
+typer>=0.12
+rich>=13.0
+
+# ---- Web app (Streamlit demo) ----
+streamlit>=1.50
+
+# ---- LLM (optional at runtime) ----
+# Lightweight Gemini SDK so the GOOGLE_API_KEY path works on Streamlit/Cloud Run
+# without the heavy full google-adk install. If unset, the app uses the
+# deterministic rule-based agents.
+google-genai>=1.0
